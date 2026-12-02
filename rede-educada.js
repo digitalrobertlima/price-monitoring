@@ -26,6 +26,8 @@
     { nome: "rotas", re: /(^|\.)router\.project-osrm\.org$/, porMin: 6, rajada: 3, cacheGet: 3_600_000 },
     { nome: "mapa", re: /(^|\.)tile\.openstreetmap\.org$/, porMin: 240, rajada: 80 },
     { nome: "precos", re: /coingecko|llama\.fi|binance\.com|geckoterminal|awesomeapi|coinbase|kraken|cryptocompare/, porMin: 6, rajada: 4, cacheGet: 45_000 },
+    { nome: "explorador", re: /(^|\.)blockscout\.com$/, porMin: 30, rajada: 15, cacheGet: 30_000 },
+    { nome: "bancocentral", re: /(^|\.)olinda\.bcb\.gov\.br$/, porMin: 6, rajada: 3, cacheGet: 600_000 },
     { nome: "bitcoin", re: /mempool\.|blockstream\.info|blockchair|insight\.dash|bitcoin-austria/, porMin: 10, rajada: 6, cacheGet: 20_000 },
     { nome: "rpc", re: /./, porMin: 90, rajada: 40, rpc: true },
   ];
