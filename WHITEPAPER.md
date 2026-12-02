@@ -125,7 +125,7 @@ Android, toda a comunicação passa pela rede **Tor**, embutida no próprio app.
   domínio é contatado fora do Tor.
 - O WebView não tem internet direta: cada pedido passa pela ponte nativa (`TorNet`).
 - Não envia métricas do WebView nem consulta o Safe Browsing; sem backup em nuvem.
-- **Plantão do BRLS:** durante corrida, motorista online ou loja recebendo pedidos, um aviso fixo e visível
+- **Plantão do BRLS:** durante um trabalho em andamento ou com a loja recebendo pedidos, um aviso fixo e visível
   mantém o app vivo em segundo plano para avisar pedido novo, motorista a caminho etc. Some quando acaba.
 - Abrir um ponto no Waze, Google Maps ou GPS do celular, e "Estou aqui" no mapa (localização lida no aparelho,
   nunca enviada), só para o BRLS e com permissão do Android.

@@ -35,6 +35,48 @@
             chainId: 137,
         },
     ];
+    // Apps que ainda não existem: aparecem na lista com "Em breve" e abrem uma página que conta o que vão
+    // fazer, o que falta resolver e convida quem programa a construir junto (tudo aberto, no GitHub).
+    const EM_BREVE = [
+        {
+            id: 'mensagens',
+            nome: 'Mensagens',
+            icone: '💬',
+            resumo: 'Conversa cifrada de ponta a ponta, sem número de telefone.',
+            vai: [
+                'Conversar com qualquer pessoa da rede, cifrado de ponta a ponta: só quem conversa lê.',
+                'Sem número de telefone e sem cadastro: cada pessoa é reconhecida pelo rosto da carteira e por três palavras de conferência.',
+                'Grupos (família, trabalho, loja e clientes).',
+                'Funcionar sem internet entre celulares perto um do outro (rede sem internet, no app Android).',
+            ],
+            falta: [
+                'Entregar a mensagem sem servidor: na blockchain cada mensagem paga uma taxa e fica guardada para sempre (cifrada).',
+                'Rede sem internet: precisa de Bluetooth e Wi-Fi Direct no Android; o navegador não deixa um celular falar direto com outro.',
+                'Achar um contato sem telefone e sem nome público, sem perder o anonimato.',
+                'Avisar a mensagem nova com o app fechado, sem depender de um servidor só.',
+            ],
+            repo: 'https://github.com/digitalrobertlima/xBRL/issues',
+        },
+        {
+            id: 'mercado',
+            nome: 'Mercado',
+            icone: '🛍️',
+            resumo: 'Lojas, comida e entregas da sua cidade, pagando em BRLS, num app só para isso.',
+            vai: [
+                'Achar lojas pela sua cidade e pelo seu bairro, por categoria e por nome.',
+                'Pedir comida, mercado e farmácia, com retirada no balcão ou entrega.',
+                'Ver as notas que cada loja recebeu de quem já comprou.',
+                'Hoje isso já funciona, em versão simples, dentro do BRLS (Vitrine).',
+            ],
+            falta: [
+                'Busca rápida no Brasil inteiro sem um servidor: ler todos os anúncios da blockchain fica lento com muitas lojas.',
+                'Fotos leves: guardar foto na blockchain custa caro.',
+                'Entregadores: como provar a entrega sem GPS (que dá para falsificar).',
+            ],
+            repo: 'https://github.com/digitalrobertlima/xBRL/issues',
+        },
+    ];
+
     // Só para os testes automáticos (apontar para uma cópia local do app numa rede de teste).
     if (global.__RDESK_APPS_TESTE__) Object.assign(APPS[0], global.__RDESK_APPS_TESTE__);
 
@@ -61,8 +103,54 @@
                     <span class="app-ico" aria-hidden="true">${a.icone}</span>
                     <span class="app-txt"><strong>${esc(a.nome)}</strong><small>${esc(a.resumo)}</small></span>
                     <span class="app-ir" aria-hidden="true">Abrir</span>
+                </button>`).join('')}
+            ${EM_BREVE.map((a) => `
+                <button type="button" class="app-item em-breve" data-em-breve="${esc(a.id)}">
+                    <span class="app-ico" aria-hidden="true">${a.icone}</span>
+                    <span class="app-txt"><strong>${esc(a.nome)}</strong><small>${esc(a.resumo)}</small></span>
+                    <span class="app-ir">Em breve</span>
                 </button>`).join('')}`;
+        alvo.querySelectorAll('[data-em-breve]').forEach((b) => b.addEventListener('click', () => abrirEmBreve(b.getAttribute('data-em-breve'))));
         alvo.querySelectorAll('[data-app]').forEach((b) => b.addEventListener('click', () => abrir(b.getAttribute('data-app'))));
+    }
+
+    // ---------- página "em breve" ----------
+    function abrirEmBreve(id) {
+        const a = EM_BREVE.find((x) => x.id === id);
+        if (!a) return;
+        fecharEmBreve();
+        const ov = document.createElement('div');
+        ov.className = 'app-frame-overlay app-em-breve';
+        ov.setAttribute('role', 'dialog');
+        ov.setAttribute('aria-modal', 'true');
+        ov.setAttribute('aria-label', `${a.nome}: em breve`);
+        ov.innerHTML = `
+            <div class="app-frame-bar">
+                <button type="button" class="app-frame-voltar" aria-label="Fechar">← Voltar</button>
+                <strong>${a.icone} ${esc(a.nome)}</strong>
+            </div>
+            <div class="em-breve-corpo">
+                <p class="em-breve-selo">Em breve</p>
+                <h2>${esc(a.nome)}</h2>
+                <p>${esc(a.resumo)}</p>
+                <h3>O que o app vai fazer</h3>
+                <ul>${a.vai.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+                <h3>O que ainda falta resolver</h3>
+                <ul>${a.falta.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+                <div class="em-breve-convite">
+                    <strong>Você programa?</strong>
+                    <p>Todo o código é aberto. Escolha um dos problemas acima e venha resolver com a gente.</p>
+                    <button type="button" class="btn-primary em-breve-repo">Venha construir com a gente</button>
+                </div>
+            </div>`;
+        document.body.appendChild(ov);
+        document.body.classList.add('app-frame-aberto');
+        ov.querySelector('.app-frame-voltar').addEventListener('click', fecharEmBreve);
+        ov.querySelector('.em-breve-repo').addEventListener('click', () => abrirLink({ url: a.repo }));
+    }
+    function fecharEmBreve() {
+        document.querySelector('.app-em-breve')?.remove();
+        if (!aberto) document.body.classList.remove('app-frame-aberto');
     }
 
     // ---------- abrir / fechar ----------
