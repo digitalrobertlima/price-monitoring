@@ -12,7 +12,7 @@ try {
     await page.waitForSelector('#apps-card [data-em-breve="mensagens"]', { timeout: 15000 });
     const lista = await page.innerText('#apps-card');
     check('a lista de apps mostra Mensagens e Mercado como "em breve"', /Mensagens/.test(lista) && /Mercado/.test(lista) && /Em breve/.test(lista));
-    check('corrida não aparece na lista de apps', !/corrida/i.test(lista));
+    check('corrida aparece só como "em breve"', /Corrida/.test(lista) && (await page.locator('#apps-card [data-em-breve="corrida"]').count()) === 1);
     await page.click('#apps-card [data-em-breve="mensagens"]');
     await page.waitForSelector('.app-em-breve', { timeout: 5000 });
     const txt = await page.innerText('.app-em-breve');
