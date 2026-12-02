@@ -208,7 +208,7 @@
         });
         document.getElementById('wallet-show-zero')?.addEventListener('change', () => window.RdeskWallet.renderHome());
 
-        // Cotações: busca a cada 10 s enquanto a página está visível; o "há X s" anda a cada segundo.
+        // Cotações: busca a cada 60 s enquanto a página está visível (rede educada: sem martelar os servidores); o "há X s" anda a cada segundo.
         setInterval(async () => {
             if (document.hidden || !window.RdeskWallet) return;
             try {
@@ -216,10 +216,10 @@
                 window.RdeskWallet.renderHome();
                 window.RdeskDefi?.onPricesUpdated?.();
             } catch (e) {}
-        }, 10000);
+        }, window.RDESK_TESTE_RAPIDO ? 5000 : 60000);
         setInterval(() => { if (!document.hidden) window.RdeskWallet?.renderQuoteStatus(); }, 1000);
 
-        // Atualiza saldos, preço e posições a cada 30s enquanto a página está visível e sem operação em curso.
+        // Atualiza saldos e posições a cada 2 min enquanto a página está visível e sem operação em curso (e ao voltar para o app).
         setInterval(async () => {
             if (document.hidden || !window.RdeskWallet || !window.RdeskDefi) return;
             if (window.RdeskDefi.isBusy()) return;
@@ -231,7 +231,7 @@
                     await window.RdeskDefi.refreshPoolAndPositions();
                 }
             } catch (e) {}
-        }, 30000);
+        }, 120000);
 
         // Atalhos do ícone instalado (segurar o ícone no Android): ?aba=learn, ?acao=receber.
         // Só valores conhecidos; depois limpa a URL para não repetir ao recarregar.

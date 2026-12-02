@@ -25,6 +25,7 @@ const CORE_ASSETS = [
   './seed-grid.js',
   './anon.js',
   './modo-teste.js',
+  './rede-educada.js',
   './vault-door.js',
   './lessons.js',
   './learn.js',

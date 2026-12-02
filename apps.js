@@ -58,6 +58,24 @@
             repo: 'https://github.com/digitalrobertlima/xBRL/issues',
         },
         {
+            id: 'corrida',
+            nome: 'Corrida',
+            icone: '🚗',
+            resumo: 'Corrida de pessoa para pessoa, paga em BRLS, sem intermediário ficando com a maior parte.',
+            vai: [
+                'Pedir corrida de moto, carro simples ou carro melhor, com o preço combinado antes.',
+                'O pagamento fica guardado no contrato e o motorista recebe ao chegar ao destino.',
+                'O endereço exato vai cifrado só para o motorista que você aprovar.',
+            ],
+            falta: [
+                'Conferir a CNH, o documento do carro e o seguro de quem dirige, sem um servidor central.',
+                'Segurança de quem anda: compartilhar a corrida e pedir ajuda mesmo com o app fechado.',
+                'Rotas sem abusar de serviços públicos gratuitos.',
+                'Regras de cada cidade para transporte por aplicativo.',
+            ],
+            repo: 'https://github.com/digitalrobertlima/brls-corrida',
+        },
+        {
             id: 'mercado',
             nome: 'Mercado',
             icone: '🛍️',

@@ -289,6 +289,8 @@ export async function openApp(context, url, chain, opts = {}) {
             } catch (e) {}
         });
     }
+    // Nos testes, as cotações atualizam a cada 5 s (no app de verdade: 60 s, rede educada).
+    await page.addInitScript(() => { window.RDESK_TESTE_RAPIDO = true; });
     const external = await mockNetwork(page, chain, opts);
     // Envio de dinheiro é "deslize para confirmar" (v48.3). Nos testes de fluxo, a pessoa desliza de verdade
     // (mouse arrastando a trilha) toda vez que a folha aparece; o texto vai para "dialogs" como antes.

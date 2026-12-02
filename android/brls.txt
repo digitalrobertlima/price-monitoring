@@ -1,3 +1,3 @@
-0367645b22bda21e98968b46b9701b9aa70cd3a1
+ca9ea347950a2fe530e61a8e0549e164fd44f7b8
 # Commit da carteira BRLS (github.com/digitalrobertlima/xBRL) que vai dentro do APK.
 # Mudou a carteira BRLS? Troque este commit e suba a versão em version.js para sair um APK novo.

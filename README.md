@@ -1,5 +1,7 @@
 # RDESK
 
+> ⚠️ **O desenvolvimento mudou de lugar (2 de dezembro de 2026).** A Caixa Forte passa a ser construída junto com o BRLS no repositório **[digitalrobertlima/xBRL](https://github.com/digitalrobertlima/xBRL)**. Esta é a última versão feita aqui (**v50.4**): ela continua no ar e o APK continua funcionando, mas as novidades e correções vão para o xBRL. Para criar um app que rode dentro da Caixa Forte, veja [`DESENVOLVEDORES.md` no xBRL](https://github.com/digitalrobertlima/xBRL/blob/main/DESENVOLVEDORES.md).
+
 > 📄 **[White paper da Caixa Forte](WHITEPAPER.md)**
 
 Carteira de autocustódia no navegador, com várias contas, e piloto de liquidez Uniswap V3 (pool WPOL/USDT0 0,05% na Polygon) com faixa Sniper visível no gráfico.
