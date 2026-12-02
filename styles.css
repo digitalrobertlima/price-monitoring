@@ -3148,3 +3148,15 @@ body.app-frame-aberto { overflow: hidden; }
 .pt-range { width: 100%; margin-top: 8px; accent-color: #f7931a; height: 32px; }
 #pt-pcts .chip { min-width: 64px; }
 @media (max-width: 360px) { .fundos-resumo { grid-template-columns: 1fr 1fr; } .fundos-resumo .fundos-num:last-child { grid-column: span 2; } .fundos-acoes { grid-template-columns: 1fr; } }
+
+/* Apps "em breve": cartão na lista e página explicando o que vem e o que falta resolver */
+.apps-card .app-item.em-breve { opacity: .9; border-style: dashed; }
+.apps-card .app-item.em-breve .app-ir { color: inherit; opacity: .7; font-weight: 600; font-size: 13px; }
+.app-em-breve .em-breve-corpo { flex: 1; overflow-y: auto; padding: 20px 18px calc(28px + env(safe-area-inset-bottom)); max-width: 560px; width: 100%; margin: 0 auto; box-sizing: border-box; line-height: 1.5; font-size: 16px; }
+.app-em-breve .em-breve-selo { display: inline-block; margin: 0; padding: 2px 10px; border-radius: 99px; border: 1px solid currentColor; font-size: 13px; opacity: .8; }
+.app-em-breve h2 { margin: 10px 0 4px; font-size: 26px; }
+.app-em-breve h3 { margin: 22px 0 6px; font-size: 17px; }
+.app-em-breve ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.app-em-breve .em-breve-convite { margin-top: 26px; padding: 16px; border-radius: 16px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); }
+.app-em-breve .em-breve-convite p { margin: 6px 0 12px; opacity: .85; }
+.app-em-breve .em-breve-repo { width: 100%; min-height: 48px; }
